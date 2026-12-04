@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar | LuaForge</title>
+
+    <meta name="description" content="Acesse sua conta LuaForge e gerencie seus sistemas.">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="login-page">
+
+    <header class="login-header">
+
+        <a th:href="@{/}" class="logo">
+            <span class="logo-icon">LF</span>
+
+            <span class="logo-name">
+                Lua<span>Forge</span>
+            </span>
+        </a>
+
+        <a th:href="@{/}" class="back-link">
+            <span>←</span>
+            Voltar ao início
+        </a>
+
+    </header>
+
+    <main class="login-main">
+
+        <div class="login-decoration decoration-left"></div>
+        <div class="login-decoration decoration-right"></div>
+
+        <section class="login-container">
+
+            <div class="login-heading">
+
+                <span class="login-label">
+                    <span class="status-dot"></span>
+                    ÁREA DO CLIENTE
+                </span>
+
+                <h1>
+                    Bem-vindo de volta<span>.</span>
+                </h1>
+
+                <p>
+                    Entre na sua conta para acessar seus sistemas
+                    e gerenciar seus recursos.
+                </p>
+
+            </div>
+
+            <div class="login-card">
+
+                <div class="login-card-header">
+
+                    <div>
+                        <h2>Acessar conta</h2>
+                        <span>Insira suas credenciais abaixo.</span>
+                    </div>
+
+                    <div class="login-icon">
+                        LF
+                    </div>
+
+                </div>
+
+                <div class="login-alert error"
+                     th:if="${param.error}">
+
+                    <span>!</span>
+                    Usuário ou senha incorretos.
+
+                </div>
+
+                <div class="login-alert success"
+                     th:if="${param.logout}">
+
+                    <span>✓</span>
+                    Você saiu da sua conta com sucesso.
+
+                </div>
+
+                <form th:action="@{/login}" method="post" class="login-form">
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Usuário ou e-mail
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">＠</span>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Digite seu usuário"
+                                autocomplete="username"
+                                required
+                                autofocus
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="password-label">
+
+                            <label for="password">
+                                Senha
+                            </label>
+
+                            <a th:href="@{/forgot-password}" class="forgot-link">
+                                Esqueceu a senha?
+                            </a>
+
+                        </div>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">◇</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Mostrar senha"
+                            >
+                                ◉
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="login-options">
+
+                        <label class="remember-option">
+
+                            <input
+                                type="checkbox"
+                                name="remember-me"
+                            >
+
+                            <span class="custom-checkbox"></span>
+
+                            Lembrar de mim
+
+                        </label>
+
+                    </div>
+
+                    <button type="submit" class="login-button">
+
+                        Entrar na conta
+
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+                <div class="login-divider">
+                    <span>LUAFORGE</span>
+                </div>
+
+                <div class="login-register">
+
+                    Ainda não possui uma conta?
+
+                    <a th:href="@{/register}">
+                        Criar conta
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="login-footer">
+
+                <span>© 2026 LuaForge. Todos os direitos reservados.</span>
+
+                <span>
+                    Desenvolvido para criadores.
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", () => {
+
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+
+            togglePassword.setAttribute(
+                "aria-label",
+                isPassword ? "Ocultar senha" : "Mostrar senha"
+            );
+
+        });
+    </script>
+
+</body>
+</html>

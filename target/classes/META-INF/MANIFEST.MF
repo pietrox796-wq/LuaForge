@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
-Java-Version: 27
+Java-Version: 25
 Build-Jdk-Spec: 25
 Implementation-Title: banco2-1
 Implementation-Version: 0.0.1-SNAPSHOT

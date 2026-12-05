@@ -1,11 +1,7 @@
 package com.luaforge.controller;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-
-import com.luaforge.model.Account;
 
 @Controller
 public class HomeController {
@@ -15,14 +11,18 @@ public class HomeController {
 		return "index";
 	}
 	
-	@GetMapping("/login")
-	public String login(Model model) {
-		model.addAttribute("acc", new Account());
-		return "login";
+	@GetMapping("/luadata")
+	public String luadata() {
+		return "luadata";
 	}
 	
-	@PostMapping("/login")
-	public String login(Model model, Account acc) {
-		return "login";
+	@GetMapping("/luaquest")
+	public String luaquest() {
+		return "luaquest";
+	}
+	
+	@GetMapping("/luamarket")
+	public String luamarket() {
+		return "luamarket";
 	}
 }

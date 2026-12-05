@@ -35,7 +35,7 @@
 
 			<nav class="navigation">
 				<a href="#home" class="nav-link active">Início</a> <a
-					href="#systems" class="nav-link">Sistemas</a> <a href="#about"
+					href="#systems" class="nav-link">Sistemas</a> <a th:href="@{/license}"
 					class="nav-link">Sobre</a>
 			</nav>
 
@@ -163,13 +163,14 @@
 
 			<div class="systems-grid">
 
-				<!-- LUA QUEST -->
+				<!-- LUA DATA -->
 
 				<article class="system-card">
 
 					<div class="system-image">
-
-						<img th:src="@{/img/luaforgedata.png}" alt="Interface do Lua Data">
+					
+					<a th:href = "@{/luadata}"><img th:src="@{/img/luaforgedata.png}" alt="Interface do Lua Data"></a>
+						
 
 						<span class="system-category"> SALVAMENTO </span>
 
@@ -202,13 +203,15 @@
 					</div>
 
 				</article>
+				
+				<!-- LUA QUEST -->
 
 				<article class="system-card">
 
 					<div class="system-image">
 
-						<img th:src="@{/img/luaforgequest.png}"
-							alt="Interface do Lua Quest"> <span class="system-category">
+						<a th:href = "@{/luaquest}"><img th:src="@{/img/luaforgequest.png}"
+							alt="Interface do Lua Quest"></a> <span class="system-category">
 							JOGABILIDADE </span>
 
 					</div>
@@ -248,8 +251,8 @@
 
 					<div class="system-image">
 
-						<img th:src="@{/img/luaforgemarket.png}"
-							alt="Interface do Lua Market"> <span
+						<a th:href = "@{/luamarket}"><img th:src="@{/img/luaforgemarket.png}"
+							alt="Interface do Lua Market"></a> <span
 							class="system-category"> ECONOMIA </span>
 
 					</div>
